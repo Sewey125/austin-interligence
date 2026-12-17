@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Helper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Left icon rail -->
+    <aside class="rail">
+      <div class="rail-brand">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6a4 4 0 0 0 2.5 2.5L22 12l-5.6 1.9a4 4 0 0 0-2.5 2.5L12 22l-1.9-5.6a4 4 0 0 0-2.5-2.5L2 12l5.6-1.9a4 4 0 0 0 2.5-2.5L12 2z"></path></svg>
+      </div>
+      <button id="tab-btn-chat" class="rail-btn active" title="Chat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></button>
+      <button id="tab-btn-hacks" class="rail-btn" title="EP Hacks"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></button>
+      <button id="tab-btn-browser" class="rail-btn" title="Browser"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></button>
+      <button id="tab-btn-localai" class="rail-btn" title="Local AI"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg></button>
+      <button id="tab-btn-tools" class="rail-btn" title="Tools"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></button>
+      <button id="tab-btn-kahoot" class="rail-btn" title="Kahoot Helper"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></button>
+      <button id="tab-btn-messages" class="rail-btn" title="Messages"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></button>
+      <div class="rail-spacer"></div>
+      <button id="btn-ghost-toggle" class="rail-btn" title="Stealth Ghost Mode"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg></button>
+      <button id="tab-btn-settings" class="rail-btn" title="Settings">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-settings"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+      </button>
+    </aside>
+
+    <!-- Main workspace -->
+    <div class="main-col">
+      <div class="main-topbar">
+        <div>
+          <div class="mt-name">Helper</div>
+          <div class="mt-status"><span class="dot"></span><span>Active</span></div>
+        </div>
+      </div>
+
+    <!-- Chat View -->
+    <main id="chat-view" class="view-panel active">
+      <div class="selector-row">
+        <div class="select-wrapper">
+          <select id="model-select" class="cyber-select">
+            <optgroup label="Google Gemini">
+              <option value="gemini-3.5-flash" selected>Gemini 3.5 Flash</option>
+              <option value="gemini-3.1-flash-lite">Gemini 3.1 Lite</option>
+              <option value="gemini-3">Gemini 3</option>
+            </optgroup>
+            <optgroup label="Anthropic Claude">
+              <option value="claude-opus-4-5">Claude Opus 4.5</option>
+              <option value="claude-sonnet-4-5">Claude Sonnet 4.5</option>
+              <option value="claude-haiku-4-5">Claude Haiku 4.5</option>
+            </optgroup>
+            <optgroup label="Offline Sandbox">
+              <option value="local-offline">Local Offline AI</option>
+            </optgroup>
+          </select>
+        </div>
+        <button id="btn-export-chat" class="text-btn" title="Download this chat as a text file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><span>Export</span></button>
+        <button id="btn-clear-chat" class="text-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg><span>Clear</span></button>
+      </div>
+
+      <div id="messages-container" class="messages-container">
+        <div class="chat-welcome">
+          <div class="welcome-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></div>
+          <h3>AI Chat Workspace</h3>
+          <p>Query Gemini and Claude models directly in the sidebar.</p>
+        </div>
+      </div>
+
+      <div id="image-preview-container" class="image-preview-container" style="display: none;">
+        <img id="image-preview-img" src="" alt="cropped selection">
+        <button id="btn-remove-image" class="remove-image-btn" title="Remove image">✕</button>
+      </div>
+
+      <div class="quick-ask-row" id="quick-ask-row">
+        <button class="quick-ask-chip" data-prompt="Solve this step by step, showing all working."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="6" x2="21" y2="6"></line><line x1="10" y1="12" x2="21" y2="12"></line><line x1="10" y1="18" x2="21" y2="18"></line><path d="M4 6h1v4"></path><path d="M4 10h2"></path><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"></path></svg>Step-by-step</button>
+        <button class="quick-ask-chip" data-prompt="Give me only the final answer, nothing else."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>Answer</button>
+        <button class="quick-ask-chip" data-prompt="Explain this simply, like I'm 12 years old."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"></path></svg>Explain</button>
+        <button class="quick-ask-chip" data-prompt="Translate this to English."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l6 6"></path><path d="M4 14l6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="M22 22l-5-10-5 10"></path><path d="M14 18h6"></path></svg>Translate</button>
+        <button class="quick-ask-chip" data-snip="1" title="Snip the screen, then AI solves it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.13 1L6 16a2 2 0 0 0 2 2h15"></path><path d="M1 6.13L16 6a2 2 0 0 1 2 2v15"></path></svg>Snip</button>
+      </div>
+
+      <div class="chat-action-row">
+        <button id="btn-page-context" class="action-badge-btn" title="Scrape active webpage text context">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          <span>Page Context</span>
+        </button>
+        <button id="btn-screen-snip" class="action-badge-btn" title="Crop screen area and ask AI">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+          <span>Snipping Tool</span>
+        </button>
+        <span id="badge-page-active" class="context-active-badge" style="display: none;">✓ Context Active</span>
+      </div>
+
+      <div class="input-container">
+        <textarea id="chat-input" class="cyber-textarea" placeholder="Ask anything..."></textarea>
+        <button id="btn-send" class="send-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
+      </div>
+    </main>
+
+    <!-- EP Hacks View -->
+    <section id="hacks-view" class="view-panel">
+      <div class="section-title-row">
+        <h3>Education Perfect HUD</h3>
+        <span id="ep-connection-status" class="status-badge disconnected">Disconnected</span>
+      </div>
+
+      <div class="hacks-scroll-content">
+        <!-- Toggles Card -->
+        <div class="hack-card">
+          <div class="card-title">Automation Settings</div>
+          
+          <div class="control-row">
+            <div class="control-info">
+              <span class="control-label">Snitch Blocker</span>
+              <span class="control-help">Bypasses visibility/blur tracking events</span>
+            </div>
+            <div id="sidebar-snitch-toggle" class="cyber-toggle">
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-info">
+              <span class="control-label">Auto Skip Slides</span>
+              <span class="control-help">Proceeds information-only screens</span>
+            </div>
+            <div id="sidebar-skip-toggle" class="cyber-toggle">
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pure-Scrape Answer Revealer (no AI) -->
+        <div class="hack-card">
+          <div class="card-title">Answer Revealer · No AI</div>
+          <div class="input-help" style="margin: -4px 0 10px;">
+            Reads EP's own answer data — spends zero AI credits. Shows a floating
+            "EP ANSWERS" panel on the page. Toggle, then reload the EP page.
+          </div>
+
+          <div class="control-row">
+            <div class="control-info">
+              <span class="control-label">Answer Helper</span>
+              <span class="control-help">Floating panel with the correct answer</span>
+            </div>
+            <div id="sidebar-ep-answers-toggle" class="cyber-toggle">
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-info">
+              <span class="control-label">Auto-Complete</span>
+              <span class="control-help">Auto-enters &amp; submits the answer (MCQ, gaps, dropdowns, typed)</span>
+            </div>
+            <div id="sidebar-ep-autocomplete-toggle" class="cyber-toggle">
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-info">
+              <span class="control-label">Auto-Play Tasks</span>
+              <span class="control-help">Automatically enters folders &amp; starts every task one-by-one</span>
+            </div>
+            <div id="sidebar-ep-autoplay-toggle" class="cyber-toggle">
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-info">
+              <span class="control-label">Skip Buttons</span>
+              <span class="control-help">Adds Skip &amp; Skip Section to EP nav</span>
+            </div>
+            <div id="sidebar-ep-skipbtns-toggle" class="cyber-toggle">
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-info">
+              <span class="control-label">Exam Bypass</span>
+              <span class="control-help">Restores right-click, copy &amp; selection</span>
+            </div>
+            <div id="sidebar-ep-exambpass-toggle" class="cyber-toggle">
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scraping Results Card -->
+        <div class="hack-card">
+          <div class="card-title">Live Scraper Output</div>
+          
+          <div class="data-group">
+            <span class="data-label">Question Type</span>
+            <div id="scraped-type" class="data-value empty">Waiting for active question...</div>
+          </div>
+
+          <div class="data-group">
+            <span class="data-label">Scraped Answer Hint</span>
+            <div id="scraped-answer" class="data-value code-value empty">N/A</div>
+          </div>
+
+          <div class="action-row">
+            <div class="select-wrapper mini" style="width: 100%;">
+              <select id="provider-select" class="cyber-select" style="width: 100%;">
+                <option value="gemini" selected>Gemini AI</option>
+                <option value="claude">Claude AI</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Assistant Output -->
+        <div class="hack-card">
+          <div class="card-title">AI Suggested Answer</div>
+          <div id="ai-answer-box" class="data-value ai-value empty">
+            No suggestions yet. Trigger Ask AI helper to query.
+          </div>
+          <div class="input-help" style="margin-top: 8px; text-align: center;">
+            Suggested answers are automatically copied to clipboard.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kahoot View -->
+    <section id="kahoot-view" class="view-panel">
+      <div class="section-title-row">
+        <h3>Kahoot Helper</h3>
+        <span id="kahoot-connection-status" class="status-badge disconnected">Open kahoot.it</span>
+      </div>
+
+      <div class="hacks-scroll-content">
+        <div class="hack-card">
+          <div class="card-title">Game Assist</div>
+          <div class="input-help" style="margin: -4px 0 10px;">
+            Activates on <strong>kahoot.it</strong>. Turn a feature on, then reload
+            the Kahoot tab. Everything is off by default.
+          </div>
+
+          <div class="control-row">
+            <div class="control-info">
+              <span class="control-label">Answer Viewer</span>
+              <span class="control-help">Shows &amp; highlights the correct answer</span>
+            </div>
+            <div id="sidebar-kahoot-answers-toggle" class="cyber-toggle">
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-info">
+              <span class="control-label">Auto-Answer</span>
+              <span class="control-help">Automatically clicks the correct answer</span>
+            </div>
+            <div id="sidebar-kahoot-autoanswer-toggle" class="cyber-toggle">
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-info">
+              <span class="control-label">Auto-Join</span>
+              <span class="control-help">Auto-fills the PIN &amp; nickname to join</span>
+            </div>
+            <div id="sidebar-kahoot-autojoin-toggle" class="cyber-toggle">
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-info">
+              <span class="control-label">Stealth Timing</span>
+              <span class="control-help">Human-like randomized answer delays</span>
+            </div>
+            <div id="sidebar-kahoot-stealth-toggle" class="cyber-toggle">
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Browser View -->
+    <section id="browser-view" class="view-panel">
+      <!-- Tab strip -->
+      <div class="br-tabstrip">
+        <span id="br-private-badge" class="br-private-badge" style="display:none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+          Private
+        </span>
+        <div class="br-tabs" id="br-tabs"></div>
+        <button class="br-newtab" id="br-newtab" title="New tab (Ctrl+T)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        </button>
+        <button class="br-newtab br-private" id="br-private" title="Private mode — no history (Ctrl+Shift+N)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+        </button>
+      </div>
+
+      <!-- Navigation bar -->
+      <div class="browser-navbar">
+        <button id="btn-browser-back" class="browser-nav-btn" title="Back (Alt+←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+        <button id="btn-browser-forward" class="browser-nav-btn" title="Forward (Alt+→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        <button id="btn-browser-reload" class="browser-nav-btn" title="Reload (Ctrl+R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg></button>
+        <button id="br-home" class="browser-nav-btn" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></button>
+
+        <div class="br-omnibox">
+          <span id="br-secure" class="br-secure ok"></span>
+          <img id="br-favicon" class="br-favicon" alt="" style="display:none;">
+          <input type="text" id="browser-address" class="browser-address" placeholder="Search Google or type a URL" autocomplete="off" spellcheck="false">
+          <button id="br-bookmark" class="br-omni-btn br-bookmark" title="Bookmark (Ctrl+D)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></button>
+          <button id="btn-browser-go" class="br-omni-btn" title="Go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
+          <div id="br-suggest" class="br-suggest"></div>
+        </div>
+
+        <button id="br-menu-btn" class="browser-nav-btn" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="12" cy="19" r="1.6"></circle></svg></button>
+        <div id="br-menu" class="br-menu" style="display:none;">
+          <button class="br-menu-item" data-act="newtab">New tab</button>
+          <button class="br-menu-item" data-act="copy">Copy link</button>
+          <button class="br-menu-item" data-act="openext">Open in Chrome</button>
+          <div class="br-menu-sep"></div>
+          <div class="br-menu-zoom">
+            <span>Zoom</span>
+            <button class="br-zoom-btn" data-act="zoomout" title="Zoom out">−</button>
+            <span id="br-zoom-val">100%</span>
+            <button class="br-zoom-btn" data-act="zoomin" title="Zoom in">+</button>
+            <button class="br-zoom-btn" data-act="zoomreset" title="Reset zoom">⟲</button>
+          </div>
+          <div class="br-menu-sep"></div>
+          <button class="br-menu-item danger" data-act="clearhist">Clear history</button>
+          <button class="br-menu-item danger" data-act="clearmarks">Remove all bookmarks</button>
+        </div>
+      </div>
+
+      <!-- Load progress -->
+      <div id="br-progress" class="br-progress"></div>
+
+      <!-- Bookmarks bar -->
+      <div id="br-bookmarks" class="br-bookmarks" style="display:none;"></div>
+
+      <!-- Page frames (one iframe per tab, lazy-loaded) -->
+      <div id="br-frames" class="iframe-container"></div>
+    </section>
+
+    <!-- Tools & Calculators View -->
+    <section id="tools-view" class="view-panel">
+      <div class="section-title-row">
+        <h3>Formula Sheets & Solvers</h3>
+      </div>
+
+      <div class="tools-scroll-content">
+        <!-- Pro Auto-Typer Card -->
+        <div class="hack-card">
+          <div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;vertical-align:-2px;margin-right:6px;"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10"></path></svg>Pro Auto-Typer</div>
+          <div class="input-help" style="margin: -4px 0 10px;">
+            Paste any text here to auto-type it into the active document (bypasses Google Docs restrictions).
+          </div>
+          <div class="control-row" style="flex-direction: column; align-items: stretch; gap: 8px;">
+            <textarea id="standalone-type-input" class="cyber-textarea" placeholder="Paste text here to auto-type..." style="height: 80px; min-height: 80px;"></textarea>
+            <button id="btn-standalone-type" class="action-badge-btn" style="width: 100%; justify-content: center;">
+              <span>Auto-Type into Document</span>
+            </button>
+            <div id="typer-ctrl-row" style="display: none; gap: 6px;">
+              <button id="btn-typer-pause" class="action-badge-btn" style="flex: 1; justify-content: center; gap: 5px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;flex-shrink:0;"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>Pause</button>
+              <button id="btn-typer-stop" class="action-badge-btn" style="flex: 1; justify-content: center; gap: 5px; color: #f87171; border-color: rgba(239,68,68,0.3);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;flex-shrink:0;"><rect x="3" y="3" width="18" height="18" rx="2"></rect></svg>Stop</button>
+            </div>
+          </div>
+        </div>
+        <!-- Focus / Pomodoro Timer Card -->
+        <div class="hack-card">
+          <div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;vertical-align:-2px;margin-right:5px;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>Focus Timer</div>
+          <div class="control-row" style="flex-direction: column; align-items: stretch; gap: 10px;">
+            <div id="pomo-display" style="font-family: var(--font-mono, monospace); font-size: 42px; font-weight: 700; text-align: center; color: var(--text-primary, #e5e7eb); letter-spacing: 2px;">25:00</div>
+            <div id="pomo-status" style="text-align: center; font-size: 11px; color: var(--text-muted, #6b7280); margin-top: -6px;">Ready to focus</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;">
+              <button class="pomo-preset" data-min="25">25 min</button>
+              <button class="pomo-preset" data-min="15">15 min</button>
+              <button class="pomo-preset" data-min="5">5 min</button>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+              <button id="pomo-startpause" class="action-badge-btn" style="justify-content: center; gap: 5px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;flex-shrink:0;"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>Start</button>
+              <button id="pomo-reset" class="action-badge-btn" style="justify-content: center; gap: 5px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;flex-shrink:0;"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 .49-3.09"></path></svg>Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Notepad Card -->
+        <div class="hack-card">
+          <div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;vertical-align:-2px;margin-right:5px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>Quick Notepad</div>
+          <div class="input-help" style="margin: -4px 0 10px;">
+            Auto-saves as you type. Stays here across pages and reloads.
+          </div>
+          <div class="control-row" style="flex-direction: column; align-items: stretch; gap: 6px;">
+            <textarea id="notepad-input" class="cyber-textarea" placeholder="Jot anything down..." style="height: 120px; min-height: 120px;"></textarea>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span id="notepad-saved" style="font-size: 10px; color: var(--text-muted, #6b7280);">Saved</span>
+              <button id="notepad-clear" class="text-btn">Clear notes</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chemistry Molar Mass Card -->
+        <div class="hack-card">
+          <div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;vertical-align:-2px;margin-right:5px;"><path d="M6 2h12"></path><path d="M9 2v7L4.5 17A2 2 0 0 0 6 20h12a2 2 0 0 0 1.5-3L15 9V2"></path><line x1="9" y1="14" x2="15" y2="14"></line></svg>Molar Mass Calculator</div>
+          <div class="control-row" style="flex-direction: column; align-items: stretch; gap: 8px;">
+            <input type="text" id="molar-input" class="cyber-input" placeholder="e.g. H2O or (NH4)2SO4" style="width: 100%;">
+            <div id="molar-result" class="tool-result">Enter formula...</div>
+          </div>
+        </div>
+
+        <!-- Quadratic Equation Solver -->
+        <div class="hack-card">
+          <div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;vertical-align:-2px;margin-right:5px;"><line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line></svg>Quadratic Equation Solver</div>
+          <div class="control-row" style="flex-direction: column; align-items: stretch; gap: 8px;">
+            <div style="font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); text-align: center; margin-bottom: 2px;">
+              ax² + bx + c = 0
+            </div>
+            <div class="mini-inputs">
+              <input type="number" id="quad-a" class="cyber-input mini" placeholder="a" value="1">
+              <span>x² +</span>
+              <input type="number" id="quad-b" class="cyber-input mini" placeholder="b" value="-5">
+              <span>x +</span>
+              <input type="number" id="quad-c" class="cyber-input mini" placeholder="c" value="6">
+              <span>= 0</span>
+            </div>
+            <div id="quad-result" class="tool-result">x₁ = 3  |  x₂ = 2</div>
+          </div>
+        </div>
+
+        <!-- Unit Converter -->
+        <div class="hack-card">
+          <div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;vertical-align:-2px;margin-right:5px;"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>Universal Unit Converter</div>
+          <div class="control-row" style="flex-direction: column; align-items: stretch; gap: 8px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <input type="number" id="convert-input" class="cyber-input" value="1">
+              <div class="select-wrapper mini">
+                <select id="convert-category" class="cyber-select">
+                  <option value="length">Length</option>
+                  <option value="mass">Mass</option>
+                  <option value="temp">Temp</option>
+                </select>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: center;">
+              <div class="select-wrapper mini">
+                <select id="convert-from" class="cyber-select"></select>
+              </div>
+              <span style="font-size: 12px; color: var(--text-muted);">→</span>
+              <div class="select-wrapper mini">
+                <select id="convert-to" class="cyber-select"></select>
+              </div>
+            </div>
+            <div id="convert-result" class="tool-result">1.00</div>
+          </div>
+        </div>
+
+        <!-- Formula Cheat Sheet Card -->
+        <div class="hack-card">
+          <div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;vertical-align:-2px;margin-right:5px;"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>Formula Cheat Sheets</div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <!-- Math Accordion -->
+            <div class="formula-category">
+              <div class="formula-header" data-cat="math">
+                <span>Mathematics</span>
+                <span class="chevron">▼</span>
+              </div>
+              <div class="formula-body" id="formula-cat-math">
+                <div class="formula-item">
+                  <span class="formula-name">Quadratic Formula</span>
+                  <span class="formula-expr">x = (-b ± √(b² - 4ac)) / 2a</span>
+                </div>
+                <div class="formula-item">
+                  <span class="formula-name">Sine Rule</span>
+                  <span class="formula-expr">a/sin(A) = b/sin(B) = c/sin(C)</span>
+                </div>
+                <div class="formula-item">
+                  <span class="formula-name">Cosine Rule</span>
+                  <span class="formula-expr">c² = a² + b² - 2ab·cos(C)</span>
+                </div>
+                <div class="formula-item">
+                  <span class="formula-name">Logarithm Rules</span>
+                  <span class="formula-expr">log(ab) = log(a) + log(b)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Physics Accordion -->
+            <div class="formula-category">
+              <div class="formula-header" data-cat="physics">
+                <span>Physics</span>
+                <span class="chevron">▼</span>
+              </div>
+              <div class="formula-body" id="formula-cat-physics">
+                <div class="formula-item">
+                  <span class="formula-name">Newton's Second Law</span>
+                  <span class="formula-expr">F = m · a</span>
+                </div>
+                <div class="formula-item">
+                  <span class="formula-name">Kinematic Equation 1</span>
+                  <span class="formula-expr">v = u + a · t</span>
+                </div>
+                <div class="formula-item">
+                  <span class="formula-name">Kinematic Equation 2</span>
+                  <span class="formula-expr">s = u · t + 0.5 · a · t²</span>
+                </div>
+                <div class="formula-item">
+                  <span class="formula-name">Kinematic Equation 3</span>
+                  <span class="formula-expr">v² = u² + 2 · a · s</span>
+                </div>
+                <div class="formula-item">
+                  <span class="formula-name">Wave Equation</span>
+                  <span class="formula-expr">v = f · λ</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chemistry Accordion -->
+            <div class="formula-category">
+              <div class="formula-header" data-cat="chem">
+                <span>Chemistry</span>
+                <span class="chevron">▼</span>
+              </div>
+              <div class="formula-body" id="formula-cat-chem">
+                <div class="formula-item">
+                  <span class="formula-name">Mole Calculations</span>
+                  <span class="formula-expr">n = m / M  (moles = mass / molar mass)</span>
+                </div>
+                <div class="formula-item">
+                  <span class="formula-name">Concentration</span>
+                  <span class="formula-expr">c = n / V  (conc = moles / volume)</span>
+                </div>
+                <div class="formula-item">
+                  <span class="formula-name">Ideal Gas Law</span>
+                  <span class="formula-expr">P · V = n · R · T</span>
+                </div>
+                <div class="formula-item">
+                  <span class="formula-name">pH Definition</span>
+                  <span class="formula-expr">pH = -log10([H+])</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local AI View -->
+    <section id="localai-view" class="view-panel">
+      <div class="section-title-row">
+        <h3>Local Sandbox Configuration</h3>
+      </div>
+      
+      <div class="hacks-scroll-content">
+        <div class="hack-card">
+          <div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;vertical-align:-2px;margin-right:5px;"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>Local AI Engine</div>
+          <div class="input-help" style="margin: -4px 0 10px;">Select which offline engine to use when "Local Offline AI" is chosen in chat.</div>
+          
+          <div class="control-row" style="margin-bottom: 15px;">
+            <div class="select-wrapper" style="width: 100%;">
+              <select id="local-engine-select" class="cyber-select">
+                <option value="chrome_ai">Google Chrome Built-in AI (window.ai)</option>
+                <option value="ollama" selected>Ollama Server</option>
+              </select>
+            </div>
+          </div>
+          
+          <!-- Ollama Settings -->
+          <div id="ollama-settings-group">
+            <div class="card-title" style="font-size: 11px; color: var(--text-muted); border-bottom: none; padding-bottom: 0;">Ollama Server Configuration</div>
+            
+            <div class="control-row" style="margin-top: 8px;">
+               <div class="control-info" style="flex: 1;">
+                 <input type="text" id="ollama-url" class="cyber-input" value="http://localhost:11434/api/generate" placeholder="Endpoint URL" style="width: 100%;">
+               </div>
+            </div>
+            
+            <div class="control-row" style="margin-top: 8px;">
+               <div class="control-info" style="flex: 1;">
+                 <input type="text" id="ollama-model" class="cyber-input" value="llama3" placeholder="Model Name (e.g. llama3)" style="width: 100%;">
+               </div>
+            </div>
+          </div>
+          
+          <!-- Chrome Built-in AI Info -->
+          <div id="chrome-ai-settings-group" style="display: none; margin-top: 10px;">
+            <div class="input-help">
+              <strong>Note:</strong> Chrome Built-in AI requires experimental flags to be enabled in <code>chrome://flags</code> (#prompt-api-for-gemini-nano).
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- Messages View -->
+    <section id="messages-view" class="view-panel">
+      <div class="section-title-row">
+        <h3>Messages</h3>
+        <span id="msg-status" class="status-badge disconnected">Connecting...</span>
+      </div>
+      <div id="msg-feed" class="messages-container" style="gap:8px;"></div>
+      <div class="input-container">
+        <input type="text" id="msg-name-input" class="cyber-input" placeholder="Your name" style="width:90px;flex-shrink:0;padding:8px;font-size:12px;">
+        <textarea id="msg-text-input" class="cyber-textarea" placeholder="Send a message..."></textarea>
+        <button id="msg-call-btn" class="send-btn" title="Start video call" style="background:linear-gradient(135deg,#10b981,#059669);flex-shrink:0;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+        </button>
+        <button id="msg-send-btn" class="send-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Video Call Overlay -->
+    <div id="call-overlay" style="display:none;position:fixed;inset:0;z-index:9998;background:#0a0a0f;flex-direction:column;">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(17,19,24,0.9);border-bottom:1px solid rgba(43,48,59,0.5);">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div id="call-indicator" style="width:8px;height:8px;border-radius:50%;background:#10b981;animation:pulse-dot 1.4s ease-in-out infinite;"></div>
+          <span style="font-size:13px;font-weight:600;" id="call-title">Live Call</span>
+          <span id="call-peer-count" style="font-size:11px;color:#9ca3af;"></span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button id="btn-toggle-mic" class="call-ctrl-btn" title="Mute/Unmute">🎤</button>
+          <button id="btn-toggle-cam" class="call-ctrl-btn" title="Camera">📷</button>
+          <button id="btn-end-call" class="call-ctrl-btn end" title="Leave call">✕ Leave</button>
+        </div>
+      </div>
+      <div id="video-grid" style="flex:1;display:grid;gap:6px;padding:6px;overflow:hidden;align-items:center;justify-items:center;"></div>
+    </div>
+
+    <!-- Settings View -->
+    <section id="settings-view" class="view-panel">
+      <div class="settings-header">
+        <h2>Configuration Center</h2>
+      </div>
+
+      <div class="settings-content">
+        <div class="input-group">
+          <label for="gemini-key">Google Gemini API Key</label>
+          <input type="password" id="gemini-key" class="cyber-input" placeholder="AIStudio API Key...">
+          <span class="input-help">Stored locally in chrome.storage.local</span>
+        </div>
+
+        <div class="input-group">
+          <label for="claude-key">Anthropic Claude API Key</label>
+          <input type="password" id="claude-key" class="cyber-input" placeholder="Claude API Key...">
+          <span class="input-help">Stored locally in chrome.storage.local</span>
+        </div>
+
+        <button id="btn-save-settings" class="cyber-btn primary">Save Configuration</button>
+        <div id="save-status" class="save-status"></div>
+
+        <div class="settings-section-divider">Appearance</div>
+        <div class="input-group">
+          <label>Mode</label>
+          <div class="mode-pill">
+            <button class="mode-pill-btn active" data-mode="dark">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>Dark
+            </button>
+            <button class="mode-pill-btn" data-mode="light">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="5.22" y1="5.22" x2="6.64" y2="6.64"/><line x1="17.36" y1="17.36" x2="18.78" y2="18.78"/><line x1="5.22" y1="18.78" x2="6.64" y2="17.36"/><line x1="17.36" y1="6.64" x2="18.78" y2="5.22"/></svg>Light
+            </button>
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Theme</label>
+          <div class="theme-picker">
+            <button class="theme-swatch active" data-theme="blurple">
+              <span class="swatch-dot" style="background:#6366f1;"></span>Blurple
+            </button>
+            <button class="theme-swatch" data-theme="sequoia">
+              <span class="swatch-dot" style="background:#c26442;"></span>Sequoia
+            </button>
+            <button class="theme-swatch" data-theme="midnight">
+              <span class="swatch-dot" style="background:#60a5fa;"></span>Midnight
+            </button>
+            <button class="theme-swatch" data-theme="dusk">
+              <span class="swatch-dot" style="background:#c084fc;"></span>Dusk
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-section-divider">Account</div>
+        <div id="account-logged-in" class="input-group" style="display:none;">
+          <span class="input-help" style="margin-bottom:6px;">Signed in as <strong id="account-username" style="color:var(--text-primary,#e5e7eb);"></strong></span>
+          <button id="btn-logout" class="cyber-btn">Log Out</button>
+        </div>
+        <div id="account-logged-out" class="input-group" style="display:none;">
+          <span class="input-help" style="margin-bottom:6px;">No login set up. Create one to lock the extension behind a username &amp; password.</span>
+          <button id="btn-create-login" class="cyber-btn">Create Login</button>
+        </div>
+
+        <div class="settings-section-divider">Data</div>
+        <div class="input-group">
+          <button id="btn-clear-chat-history" class="cyber-btn">Clear Chat History</button>
+          <span class="input-help">Erases all saved conversations.</span>
+        </div>
+        <div class="input-group">
+          <button id="btn-reset-extension" class="cyber-btn danger">Reset Extension</button>
+          <span class="input-help">Clears API keys, settings &amp; all data. Cannot be undone.</span>
+        </div>
+      </div>
+    </section>
+    </div>
+
+  </div>
+
+  <!-- Chameleon Ghost Skins -->
+  <div id="ghost-skin-ep" class="ghost-skin-container" style="display: none;">
+    <div class="ep-ghost-header">
+      <div class="ep-ghost-logo">Education Perfect</div>
+      <button class="ghost-exit-btn" title="Exit">✕</button>
+    </div>
+    <div class="ep-ghost-nav">
+      <div class="ep-ghost-nav-item active">Tasks & Lessons</div>
+      <div class="ep-ghost-nav-item">Assessments</div>
+      <div class="ep-ghost-nav-item">Insights</div>
+    </div>
+    <div class="ep-ghost-content">
+      <div class="ep-ghost-alert">
+        <strong>Upcoming Assessment:</strong> Science Term 2 Exam is due in 3 days.
+      </div>
+      <div class="ep-ghost-section-title">In Progress Tasks</div>
+      <div class="ep-ghost-task-card">
+        <div class="ep-ghost-task-title">Physics: Newton's Laws of Motion</div>
+        <div class="ep-ghost-task-meta">Due today • 45% complete</div>
+      </div>
+      <div class="ep-ghost-task-card">
+        <div class="ep-ghost-task-title">Chemistry: Acids, Bases, and Salts</div>
+        <div class="ep-ghost-task-meta">Due tomorrow • 80% complete</div>
+      </div>
+      <div class="ep-ghost-task-card">
+        <div class="ep-ghost-task-title">French Vocabulary: Food & Drink</div>
+        <div class="ep-ghost-task-meta">Due Jun 12 • Not started</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ghost-skin-docs" class="ghost-skin-container" style="display: none;">
+    <div class="docs-ghost-header">
+      <div class="docs-ghost-title-row">
+        <span class="docs-file-icon">📄</span>
+        <span class="docs-file-name">English Essay Draft 2</span>
+      </div>
+      <button class="ghost-exit-btn" title="Exit">✕</button>
+    </div>
+    <div class="docs-ghost-outline-header">Document Outline</div>
+    <div class="docs-ghost-content">
+      <div class="docs-outline-item active">1. Introduction</div>
+      <div class="docs-outline-item">2. Historical Context</div>
+      <div class="docs-outline-item indent">2.1 The Industrial Era</div>
+      <div class="docs-outline-item indent">2.2 Social Dynamics</div>
+      <div class="docs-outline-item">3. Literary Analysis</div>
+      <div class="docs-outline-item">4. Conclusion & Summary</div>
+    </div>
+    <div class="docs-ghost-footer">
+      Outline helps structure your document.
+    </div>
+  </div>
+
+  <div id="ghost-skin-slides" class="ghost-skin-container" style="display: none;">
+    <div class="slides-ghost-header">
+      <div class="slides-ghost-title">Themes</div>
+      <button class="ghost-exit-btn" title="Exit">✕</button>
+    </div>
+    <div class="slides-ghost-scroll">
+      <div class="slides-theme-card">
+        <div class="slides-theme-preview" style="background: #ffffff; border: 1px solid #ddd;">
+          <span style="color: #000; font-size: 10px; font-weight: 500;">Simple Light</span>
+        </div>
+      </div>
+      <div class="slides-theme-card">
+        <div class="slides-theme-preview" style="background: #111111; border: 1px solid #333;">
+          <span style="color: #fff; font-size: 10px; font-weight: 500;">Simple Dark</span>
+        </div>
+      </div>
+      <div class="slides-theme-card">
+        <div class="slides-theme-preview" style="background: linear-gradient(135deg, #1e3a8a, #3b82f6);">
+          <span style="color: #fff; font-size: 10px; font-weight: 500;">Streamline Blue</span>
+        </div>
+      </div>
+      <div class="slides-theme-card">
+        <div class="slides-theme-preview" style="background: linear-gradient(135deg, #0f172a, #f1f5f9);">
+          <span style="color: #64748b; font-size: 10px; font-weight: 500;">Modern Slate</span>
+        </div>
+      </div>
+    </div>
+    <div class="slides-ghost-footer">
+      Import Theme
+    </div>
+  </div>
+
+  <!-- Onboarding Modal -->
+  <div id="onboarding-backdrop" style="display:none;position:fixed;inset:0;z-index:99990;background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);align-items:center;justify-content:center;">
+    <div id="onboarding-modal" style="background:#11131a;border:1px solid rgba(139,92,246,0.35);border-radius:16px;padding:28px 24px;width:calc(100% - 32px);max-width:340px;box-shadow:0 8px 40px rgba(139,92,246,0.2);display:flex;flex-direction:column;gap:20px;position:relative;">
+
+      <!-- Step 1: Sign Up (account + name + keys) -->
+      <div id="ob-step-1">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+          <span style="font-size:22px;">👋</span>
+          <div>
+            <div style="font-size:15px;font-weight:700;color:#f3f4f6;">Create your account</div>
+            <div style="font-size:11px;color:#6b7280;margin-top:1px;">Made by Austin · Sign up once, then just log in</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;margin-top:4px;">
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <label style="font-size:12px;font-weight:600;color:#9ca3af;">Username</label>
+            <input id="ob-username" type="text" class="cyber-input" placeholder="Choose a username..." autocomplete="username" style="font-size:13px;" />
+          </div>
+
+          <div style="display:flex;gap:8px;">
+            <div style="display:flex;flex-direction:column;gap:6px;flex:1;">
+              <label style="font-size:12px;font-weight:600;color:#9ca3af;">Password</label>
+              <input id="ob-password" type="password" class="cyber-input" placeholder="Password" autocomplete="new-password" style="font-size:13px;" />
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;flex:1;">
+              <label style="font-size:12px;font-weight:600;color:#9ca3af;">Confirm</label>
+              <input id="ob-password-confirm" type="password" class="cyber-input" placeholder="Repeat" autocomplete="new-password" style="font-size:13px;" />
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <label style="font-size:12px;font-weight:600;color:#9ca3af;">Your Display Name <span style="color:#4b5563;font-weight:400;">(optional)</span></label>
+            <input id="ob-name" type="text" class="cyber-input" placeholder="Enter your name..." style="font-size:13px;" />
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <label style="font-size:12px;font-weight:600;color:#9ca3af;">
+              Google Gemini API Key
+              <a id="ob-gemini-link" href="#" style="margin-left:6px;font-size:10px;color:#818cf8;text-decoration:none;font-weight:500;">Get free key →</a>
+            </label>
+            <input id="ob-gemini-key" type="password" class="cyber-input" placeholder="AIza..." style="font-size:13px;" />
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <label style="font-size:12px;font-weight:600;color:#9ca3af;">
+              Anthropic Claude API Key
+              <a id="ob-claude-link" href="#" style="margin-left:6px;font-size:10px;color:#818cf8;text-decoration:none;font-weight:500;">Get key →</a>
+            </label>
+            <input id="ob-claude-key" type="password" class="cyber-input" placeholder="sk-ant-..." style="font-size:13px;" />
+            <span style="font-size:10px;color:#4b5563;">You only need one API key. Both are optional.</span>
+          </div>
+        </div>
+
+        <div id="ob-signup-error" class="auth-error"></div>
+
+        <div style="display:flex;gap:8px;margin-top:14px;">
+          <button id="ob-skip-btn" style="flex:1;background:transparent;border:1px solid rgba(107,114,128,0.3);border-radius:8px;color:#6b7280;font-size:12px;font-weight:600;padding:9px;cursor:pointer;">Skip for now</button>
+          <button id="ob-save-btn" style="flex:2;background:linear-gradient(135deg,#8b5cf6,#6366f1);border:none;border-radius:8px;color:#fff;font-size:12px;font-weight:700;padding:9px;cursor:pointer;">Create account →</button>
+        </div>
+        <div style="text-align:center;margin-top:12px;">
+          <a id="ob-to-login" href="#" class="auth-toggle-link">Already have an account? Log in</a>
+        </div>
+      </div>
+
+      <!-- Log In view -->
+      <div id="ob-login" style="display:none;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+          <span style="font-size:22px;">🔐</span>
+          <div>
+            <div style="font-size:15px;font-weight:700;color:#f3f4f6;">Welcome back</div>
+            <div style="font-size:11px;color:#6b7280;margin-top:1px;">Log in to unlock Helper</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;margin-top:8px;">
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <label style="font-size:12px;font-weight:600;color:#9ca3af;">Username</label>
+            <input id="login-username" type="text" class="cyber-input" placeholder="Your username..." autocomplete="username" style="font-size:13px;" />
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <label style="font-size:12px;font-weight:600;color:#9ca3af;">Password</label>
+            <input id="login-password" type="password" class="cyber-input" placeholder="Your password..." autocomplete="current-password" style="font-size:13px;" />
+          </div>
+        </div>
+
+        <div id="ob-login-error" class="auth-error"></div>
+
+        <button id="login-submit-btn" style="width:100%;margin-top:14px;background:linear-gradient(135deg,#8b5cf6,#6366f1);border:none;border-radius:8px;color:#fff;font-size:12px;font-weight:700;padding:11px;cursor:pointer;">Log In</button>
+
+        <div style="display:flex;justify-content:space-between;margin-top:12px;">
+          <a id="ob-to-signup" href="#" class="auth-toggle-link">Create an account</a>
+          <a id="ob-reset-account" href="#" class="auth-toggle-link" style="color:#6b7280;">Forgot password?</a>
+        </div>
+      </div>
+
+      <!-- Step 2: Skip warning -->
+      <div id="ob-step-2" style="display:none;">
+        <div style="text-align:center;margin-bottom:4px;">
+          <span style="font-size:32px;">⚠️</span>
+          <div style="font-size:14px;font-weight:700;color:#f3f4f6;margin-top:8px;">Are you sure?</div>
+          <div style="font-size:12px;color:#9ca3af;margin-top:6px;line-height:1.5;">Without an API key the <strong style="color:#f3f4f6;">AI Chat</strong> and <strong style="color:#f3f4f6;">EP Hacks AI</strong> features won't work. You can always add one later in Settings.</div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px;">
+          <button id="ob-go-back-btn" style="background:linear-gradient(135deg,#8b5cf6,#6366f1);border:none;border-radius:8px;color:#fff;font-size:12px;font-weight:700;padding:10px;cursor:pointer;">← Add my API key</button>
+          <button id="ob-confirm-skip-btn" style="background:transparent;border:1px solid rgba(107,114,128,0.25);border-radius:8px;color:#4b5563;font-size:11px;font-weight:500;padding:8px;cursor:pointer;">Skip anyway, I'll add it later</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
